@@ -1,0 +1,68 @@
+.contact { background: radial-gradient(ellipse at 68% 100%, #1a586b, #052632 62%, #041f28); }
+.contactClouds {
+  position: absolute;
+  inset: auto 0 -120px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cloudTrack {
+  display: flex;
+  align-items: start;
+  width: 200%;
+}
+
+.cloudTrack > .cloudTile {
+  position: static;
+  flex: none;
+  width: 50%;
+}
+
+.contactGrid { --section-bottom-space: 200px; align-items: center; }
+.contactHeading { grid-column: span 4; position: relative; }
+.contactHeading::after {
+  content: "";
+  position: absolute;
+  right: 14px;
+  top: 4px;
+  bottom: 0;
+  width: 2px;
+  background: var(--color-accent);
+  transform: skewX(-12deg);
+}
+
+.contactCopy { grid-column: 5 / -1; padding-left: 16px; }
+.contactCopy p { margin-bottom: 24px; }
+.contactLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #8da7a9;
+  border-radius: 8px;
+  background: #06242c;
+  font-size: 15px;
+}
+
+a.contactLink:hover { background: #124454; color: #fff; }
+.contactPending { border-color: #527477; color: #b6cccb; }
+.contactMountains {
+  inset: auto 0 0;
+  height: clamp(110px, 13vw, 260px);
+}
+
+@media (max-width: 1199px) {
+  .contactHeading::after { display: none; }
+}
+
+@media (max-width: 899px) {
+  .contactGrid { --section-bottom-space: 152px; }
+}
+
+@media (max-width: 639px) {
+  .contactHeading, .contactCopy { grid-column: 1 / -1; }
+  .contactCopy { padding-left: 0; }
+  .contactClouds { bottom: 8px; }
+}

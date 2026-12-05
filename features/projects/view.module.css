@@ -1,0 +1,56 @@
+.projects { background: radial-gradient(ellipse at 60% 100%, #145464, #051f28 67%); }
+.projectsClouds { bottom: -168px; left: -5%; width: 110%; max-width: none; opacity: .65; mask-image: linear-gradient(90deg, #000, #0001 26% 74%, #000); }
+.projectHeading { max-width: 224px; }
+.projectGrid { margin-top: 32px; }
+
+.projectCard {
+  --card-cut: clamp(32px, 4vw, 72px);
+  grid-column: span 4;
+  display: grid;
+  min-width: 0;
+}
+
+.projectSurface {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  background: #062b34;
+  border: 1px solid var(--color-line);
+  clip-path: polygon(var(--card-cut) 0, 100% 0, calc(100% - var(--card-cut)) 100%, 0 100%);
+}
+
+.projectArt {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  aspect-ratio: 1.85;
+  background: #104553;
+}
+
+.projectArt > .projectImage {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.projectCopy {
+  display: flex;
+  align-items: start;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px calc(var(--card-cut) + 10px) 24px max(24px, calc(var(--card-cut) * .6));
+}
+.projectCopy h3 { font-size: 24px; line-height: 1.15; font-weight: 750; }
+.projectCopy p { margin-bottom: 4px; }
+.projectTags { margin-top: auto; }
+.projectLink { display: inline-flex; align-items: center; gap: 8px; color: #ffaaa1; font-size: 16px; font-weight: 650; }
+.projectLink:hover { color: var(--color-accent); }
+
+@media (max-width: 899px) {
+  .projectCard { grid-column: span 6; }
+}
+
+@media (max-width: 639px) {
+  .projectCard { --card-cut: 20px; grid-column: 1 / -1; }
+  .projectsClouds { bottom: -8px; }
+}

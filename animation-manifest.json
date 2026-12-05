@@ -1,0 +1,42 @@
+{
+  "hero-cape": {
+    "path": "/assets/animations/hero-cape/",
+    "frames": 10,
+    "fps": 10,
+    "width": 396,
+    "height": 396,
+    "status": "prototype: inspect registration and alpha edges before production"
+  },
+  "robot-eyes": {
+    "path": "/assets/animations/robot-eyes/",
+    "frames": 10,
+    "fps": 10,
+    "width": 396,
+    "height": 396,
+    "status": "prototype: inspect registration and alpha edges before production"
+  },
+  "drill": {
+    "path": "/assets/animations/drill/",
+    "frames": 10,
+    "fps": 10,
+    "width": 396,
+    "height": 396,
+    "status": "prototype: inspect registration and alpha edges before production"
+  },
+  "radar": {
+    "path": "/assets/animations/radar/",
+    "frames": 10,
+    "fps": 10,
+    "width": 396,
+    "height": 396,
+    "status": "prototype: inspect registration and alpha edges before production"
+  },
+  "approach-cape": {
+    "path": "/assets/animations/approach-cape/",
+    "frames": 10,
+    "fps": 10,
+    "width": 396,
+    "height": 396,
+    "status": "prototype: inspect registration and alpha edges before production"
+  }
+}

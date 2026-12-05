@@ -1,0 +1,25 @@
+.still,
+.moving {
+  position: absolute;
+  inset: 0;
+}
+
+.moving {
+  animation: wind 5.4s ease-in-out infinite;
+  animation-play-state: var(--scene-motion-play-state, paused);
+}
+
+.moving[data-intensity="gentle"] {
+  --wind-gust: scale(1.035, 1.012) skewY(-2.2deg);
+  --wind-recoil: scale(1.012, 1.006) skewY(.9deg);
+}
+
+@keyframes wind {
+  0%, 100% { transform: scale(1, 1) skewY(0deg); }
+  42% { transform: var(--wind-gust, scale(1.055, 1.065) skewY(-4deg)); }
+  73% { transform: var(--wind-recoil, scale(1.022, 1.008) skewY(1.8deg)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .moving { animation: none; }
+}
