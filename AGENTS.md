@@ -2,6 +2,10 @@
 
 Build an English desktop-first personal portfolio for Alexey Babanov, backend-oriented full-stack engineer. Next.js + React + Tailwind CSS. Use existing repository conventions; prefer CSS animations and IntersectionObserver, optionally Motion only for orchestration. No WebGL required. Preserve the approved anime-inspired cel-shaded teal/red/cream visual direction; no forest, no glassmorphism. Do not use the screenshot as a page background or bake text into images.
 
+## Live development
+
+The owner reviews changes live on the running Next.js dev server. For routine edits, save the source files and let Fast Refresh apply the changes. Start or restart the dev server, run a production build, or regenerate the offline HTML preview only when the owner requests it.
+
 ## Layout
 - Reference: `reference/approved-layout.png`; other images are earlier references, not additional requirements.
 - At 1920 CSS px, centered semantic content width exactly 1440 px, 240 px side margins. Fluid below this: width min(1440px, calc(100% - 64px)); decorative layers may be full bleed. 12 columns, 24px gutters, 98px columns at 1440px. Header 88px. Use 8px spacing scale; section gaps 96–120px, allow 160px for major visual breaks. Hero 720–840px minimum at desktop, 7/5 or 6/6 split. Do not compress everything into one screen. Avoid overlapping text and artwork.
@@ -25,7 +29,7 @@ Use a reusable client-side FrameSequence with fixed aspect ratio, absolute posit
 
 | Section | Motion | Implementation |
 |---|---|---|
-| Hero | Robot eyes pulse | Keep the mecha illustration fixed. Isolate glow masks for the eyes, anchor them to the lenses, and pulse only the masks over the 5.4-second loop. |
+| Hero | Robot eyes pulse | Keep the mecha illustration fixed. Isolate glow masks for the eyes, anchor them to the lenses, and pulse only the masks over the 4.1-second loop. |
 | Hero | Drill spins in place and the mountain shudders | Keep the complete resting illustration visible. Register the rotating texture in a 10 fps atlas and feather it inside the spindle silhouette. Add a slight shake to the intact assembly during the spin so the spindle stays attached to the mountain. |
 | Hero | Cape, tie and hair in wind | Use the shared CSS deformation on separate masks for the free fabric and hair tips. Anchor the cape at the shoulder, the tie near the knot and the hair near the scalp. Keep tie and hair motion gentler than the cape. Use 10 fps for frame-based loops. |
 | Hero | Anime glasses glint | CSS/SVG clipped highlight over lens, brief sweep every 5–9s; no full face redraw |

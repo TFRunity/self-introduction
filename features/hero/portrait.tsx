@@ -1,5 +1,6 @@
 import { LayeredMotionImage } from "@/common/portfolio/layered-motion-image";
 import { GlassesGlint } from "./effects";
+import styles from "./view.module.css";
 
 const portrait = {
   src: "/assets/illustrations/hero-portrait.webp",
@@ -24,17 +25,17 @@ export function HeroPortrait() {
           { id: "cape", clip: "inset(0 0 0 70%)", origin: "71% 44%" },
           {
             id: "tie",
+            className: styles.heroTie,
             clip: "polygon(10% 57%, 30% 57%, 30% 63%, 29% 65%, 25% 69%, 16% 84%, 10% 84%)",
             origin: "29% 62%",
-            intensity: "gentle",
-            duration: "4.8s",
+            duration: "3.6s",
           },
           {
             id: "hair",
             clip: "polygon(32% 0, 65% 0, 65% 18%, 59.5% 19%, 56% 13.5%, 53.5% 9.5%, 50% 7.5%, 46% 8%, 41% 10.5%, 36% 14%, 32% 14%)",
             origin: "48% 10.5%",
             intensity: "gentle",
-            duration: "6.3s",
+            duration: "4.8s",
           },
         ]}
       />

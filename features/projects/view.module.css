@@ -1,5 +1,89 @@
-.projects { background: radial-gradient(ellipse at 60% 100%, #145464, #051f28 67%); }
-.projectsClouds { bottom: -168px; left: -5%; width: 110%; max-width: none; opacity: .65; mask-image: linear-gradient(90deg, #000, #0001 26% 74%, #000); }
+.projects { background: radial-gradient(ellipse at 60% 100%, #206778, #0b303c 72%); }
+.projectsClouds {
+  bottom: -72px;
+  left: -5%;
+  width: 110%;
+  max-width: none;
+  opacity: .76;
+  mask-image: linear-gradient(90deg, #000, #0004 27% 73%, #000);
+}
+
+.leftCloud {
+  bottom: 7%;
+  left: -9%;
+  opacity: .38;
+  mask-image: radial-gradient(ellipse 32% 45% at 25% 51%, #000 42%, transparent 100%);
+  transform-origin: 25% 51%;
+  --cloud-duration: 15s;
+}
+
+.rightCloud {
+  top: 3%;
+  right: -7%;
+  opacity: .45;
+  mask-image: radial-gradient(ellipse 30% 46% at 78% 53%, #000 45%, transparent 100%);
+  transform-origin: 78% 53%;
+  --cloud-duration: 17s;
+  --cloud-delay: -7s;
+}
+
+.interiorCloud {
+  mask-image: radial-gradient(ellipse var(--cloud-mask-size) at var(--cloud-center), #000 45%, transparent 100%);
+  transform-origin: var(--cloud-center);
+}
+
+.upperLeftCloud {
+  top: -20px;
+  left: 30%;
+  opacity: .58;
+  --cloud-center: 23% 43%;
+  --cloud-mask-size: 23% 28%;
+  --cloud-duration: 10s;
+  --cloud-delay: -2s;
+  --cloud-drift: 44px;
+}
+
+.upperRightCloud {
+  top: 10px;
+  right: 17%;
+  opacity: .5;
+  --cloud-center: 88% 49%;
+  --cloud-mask-size: 19% 23%;
+  --cloud-duration: 12s;
+  --cloud-delay: -4s;
+  --cloud-drift: 36px;
+}
+
+.lowerLeftCloud {
+  bottom: -40px;
+  left: 9%;
+  opacity: .48;
+  --cloud-center: 54% 70%;
+  --cloud-mask-size: 25% 19%;
+  --cloud-duration: 13s;
+  --cloud-delay: -3s;
+  --cloud-drift: 32px;
+}
+
+.lowerRightCloud {
+  bottom: -36px;
+  left: 54%;
+  opacity: .54;
+  --cloud-center: 34% 64%;
+  --cloud-mask-size: 22% 16%;
+  --cloud-duration: 11s;
+  --cloud-delay: -9s;
+  --cloud-drift: 40px;
+}
+
+.projectHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
 .projectHeading { max-width: 224px; }
 .projectGrid { margin-top: 32px; }
 
@@ -15,13 +99,18 @@
   grid-template-rows: auto 1fr;
   background: #062b34;
   border: 1px solid var(--color-line);
-  clip-path: polygon(var(--card-cut) 0, 100% 0, calc(100% - var(--card-cut)) 100%, 0 100%);
+  /* Extend the slanted sides above the surface to leave room for the enlarged image. */
+  clip-path: polygon(
+    calc(var(--card-cut) + 4px) -24px,
+    calc(100% + 4px) -24px,
+    calc(100% - var(--card-cut)) 100%,
+    0 100%
+  );
 }
 
 .projectArt {
   position: relative;
   isolation: isolate;
-  overflow: clip;
   aspect-ratio: 1.85;
   background: #104553;
 }
@@ -40,11 +129,41 @@
   gap: 12px;
   padding: 24px calc(var(--card-cut) + 10px) 24px max(24px, calc(var(--card-cut) * .6));
 }
-.projectCopy h3 { font-size: 24px; line-height: 1.15; font-weight: 750; }
+.projectCopy h3 {
+  font-size: 24px;
+  line-height: 1.15;
+  font-weight: 750;
+  text-shadow: var(--section-heading-shadow);
+}
 .projectCopy p { margin-bottom: 4px; }
 .projectTags { margin-top: auto; }
 .projectLink { display: inline-flex; align-items: center; gap: 8px; color: #ffaaa1; font-size: 16px; font-weight: 650; }
 .projectLink:hover { color: var(--color-accent); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .projectSurface {
+    transform: var(--project-lift, none);
+    transition: transform 200ms ease-out;
+  }
+
+  .projectImage {
+    transform: var(--project-art-rise, none);
+    transform-origin: center bottom;
+    transition: transform 200ms ease-out;
+  }
+
+  .projectCard:focus-within {
+    --project-lift: translateY(-8px) scale(1.03);
+    --project-art-rise: scale(1.07);
+  }
+
+  @media (hover: hover) {
+    .projectCard:hover {
+      --project-lift: translateY(-8px) scale(1.03);
+      --project-art-rise: scale(1.07);
+    }
+  }
+}
 
 @media (max-width: 899px) {
   .projectCard { grid-column: span 6; }
@@ -52,5 +171,11 @@
 
 @media (max-width: 639px) {
   .projectCard { --card-cut: 20px; grid-column: 1 / -1; }
-  .projectsClouds { bottom: -8px; }
+  .projectsClouds { bottom: 20px; }
+  .leftCloud { bottom: 22%; left: -72px; }
+  .rightCloud { right: -64px; }
+  .upperLeftCloud { top: 0; left: 23%; }
+  .upperRightCloud { top: 12px; right: 3%; }
+  .lowerLeftCloud { bottom: 0; left: -24%; }
+  .lowerRightCloud { bottom: 4px; left: 35%; }
 }

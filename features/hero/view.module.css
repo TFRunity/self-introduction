@@ -26,15 +26,30 @@
 }
 
 .heroTitle {
+  --title-shadow-edge: #ad947a;
+  --title-shadow-depth: #766456;
   font-size: clamp(64px, 4vw, 72px);
   line-height: .96;
   letter-spacing: -.055em;
   text-transform: uppercase;
-  text-shadow: 0 3px 0 #031923;
+  text-shadow:
+    .01em .018em 0 var(--title-shadow-edge),
+    .02em .036em 0 var(--title-shadow-edge),
+    .03em .054em 0 var(--title-shadow-depth),
+    .04em .072em 0 var(--title-shadow-depth),
+    .05em .09em 0 var(--title-shadow-depth),
+    .06em .108em 0 var(--title-shadow-depth),
+    .07em .126em 0 var(--title-shadow-depth),
+    .09em .17em .09em #02161ccc;
 }
 
-.heroTitle span { display: block; color: var(--color-accent); }
-.heroDescription { margin-block: 24px; max-width: 39ch; }
+.heroTitle span {
+  --title-shadow-edge: #bc423f;
+  --title-shadow-depth: #8d2932;
+  display: block;
+  color: var(--color-accent);
+}
+.heroDescription { margin-block: 24px; max-width: 49ch; }
 .heroStack { margin-top: 24px; }
 
 .heroStack li { display: inline-flex; align-items: center; gap: 8px; }
@@ -44,18 +59,6 @@
   margin-top: 16px;
   min-height: 32px;
 }
-
-.motionToggle {
-  min-height: 32px;
-  padding: 2px 12px;
-  border: 1px solid var(--color-line);
-  border-radius: 999px;
-  background: #092d32;
-  font-size: 14px;
-  cursor: pointer;
-}
-
-.motionToggle:hover { border-color: var(--color-energy); }
 
 .heroMountains {
   left: 17%;
@@ -91,6 +94,44 @@
   width: 74%;
   opacity: .7;
   mask-image: linear-gradient(110deg, transparent 12%, #000 65%);
+}
+
+.leftWindCloud {
+  top: 3%;
+  left: -3%;
+  opacity: .37;
+  mask-image: radial-gradient(ellipse 32% 45% at 25% 51%, #000 40%, transparent 100%);
+  transform-origin: 25% 51%;
+}
+
+.upperWindCloud {
+  top: -5%;
+  left: 34%;
+  opacity: .36;
+  mask-image: radial-gradient(ellipse 29% 42% at 43% 46%, #000 42%, transparent 100%);
+  transform-origin: 43% 46%;
+  --cloud-duration: 17s;
+  --cloud-delay: -8s;
+}
+
+.rightWindCloud {
+  top: 22%;
+  right: -3%;
+  opacity: .49;
+  mask-image: radial-gradient(ellipse 30% 46% at 78% 53%, #000 45%, transparent 100%);
+  transform-origin: 78% 53%;
+  --cloud-duration: 15s;
+  --cloud-delay: -5s;
+}
+
+.lowerWindCloud {
+  bottom: 12%;
+  left: 23%;
+  opacity: .4;
+  mask-image: radial-gradient(ellipse 35% 36% at 66% 61%, #000 43%, transparent 100%);
+  transform-origin: 66% 61%;
+  --cloud-duration: 14s;
+  --cloud-delay: -4s;
 }
 
 .heroArt {
@@ -132,6 +173,11 @@
   aspect-ratio: 3 / 2;
 }
 
+.heroTie {
+  --wind-gust: scale(1.065, 1.044) skewY(-5.8deg);
+  --wind-recoil: scale(1.023, 1.014) skewY(2.4deg);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .motionSlot { display: none; }
 }
@@ -157,4 +203,8 @@
   .heroForeground { left: -6%; width: 76%; }
   .heroClouds { bottom: 8px; }
   .highClouds { top: auto; bottom: 140px; width: 100%; }
+  .leftWindCloud { top: 8%; left: -64px; opacity: .25; }
+  .upperWindCloud { top: 1%; left: 18%; opacity: .23; }
+  .rightWindCloud { top: auto; bottom: 22%; right: -64px; opacity: .35; }
+  .lowerWindCloud { bottom: 3%; left: -48px; opacity: .3; }
 }

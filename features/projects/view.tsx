@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
-import { Clouds, SceneImage } from "@/common/portfolio/view";
+import { MotionControl } from "@/common/portfolio/motion-control";
+import { Clouds, SceneImage, WindCloud } from "@/common/portfolio/view";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { projects } from "./content";
 import styles from "./view.module.css";
@@ -36,11 +37,20 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
 
 export function Projects() {
   return (
-    <section className={`scene ${styles.projects}`} id="projects" aria-labelledby="projects-heading">
+    <section className={`scene ${styles.projects}`} id="projects" aria-labelledby="projects-heading" data-motion-scene>
       <Clouds className={styles.projectsClouds} sizes="110vw" />
+      <WindCloud className={styles.leftCloud} />
+      <WindCloud className={styles.rightCloud} />
+      <WindCloud className={`${styles.interiorCloud} ${styles.upperLeftCloud}`} />
+      <WindCloud className={`${styles.interiorCloud} ${styles.upperRightCloud}`} />
+      <WindCloud className={`${styles.interiorCloud} ${styles.lowerLeftCloud}`} />
+      <WindCloud className={`${styles.interiorCloud} ${styles.lowerRightCloud}`} />
       <div className="site-container section-inner scene-content">
-        <div className={styles.projectHeading}>
-          <SectionHeading id="projects-heading" label="Projects">Selected work</SectionHeading>
+        <div className={styles.projectHeader}>
+          <div className={styles.projectHeading}>
+            <SectionHeading id="projects-heading" label="Projects">Selected work</SectionHeading>
+          </div>
+          <MotionControl />
         </div>
         <div className={`site-grid ${styles.projectGrid}`}>
           {projects.map((project) => <ProjectCard key={project.id} project={project} />)}

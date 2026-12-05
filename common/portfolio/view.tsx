@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ImageProps } from "next/image";
+import styles from "./wind-cloud.module.css";
 
 export type SceneImageProps = Pick<ImageProps, "src" | "className" | "width" | "height" | "sizes" | "preload" | "loading" | "unoptimized">;
 
@@ -17,4 +18,8 @@ export function Clouds({ className, sizes = "100vw" }: { className: string; size
       sizes={sizes}
     />
   );
+}
+
+export function WindCloud({ className }: { className: string }) {
+  return <Clouds className={`${styles.windCloud} ${className}`} sizes="clamp(360px, 46vw, 880px)" />;
 }

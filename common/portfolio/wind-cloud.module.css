@@ -1,0 +1,17 @@
+.windCloud {
+  width: clamp(360px, 46vw, 880px);
+  max-width: none;
+  filter: saturate(.72);
+  animation: cloudWind var(--cloud-duration, 12.5s) ease-in-out var(--cloud-delay, 0s) infinite;
+  animation-play-state: var(--scene-motion-play-state, paused);
+}
+
+@keyframes cloudWind {
+  0%, 100% { transform: scale(1, 1) skewX(0deg); }
+  42% { transform: translateX(var(--cloud-drift, 0px)) scale(1.23, .81) skewX(-2deg); }
+  74% { transform: translateX(calc(var(--cloud-drift, 0px) * -.5)) scale(.88, 1.11) skewX(1deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .windCloud { animation: none; }
+}

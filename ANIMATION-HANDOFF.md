@@ -6,32 +6,54 @@ Read [AGENTS.md](AGENTS.md) for the implementation contract. This file records t
 
 - The static portfolio and Hero effects are implemented in Next.js, React and Tailwind CSS. The latest change removed the drill lift after the owner spotted a visible gap at its base. The updated browser preview is still awaiting the owner's visual review.
 - The visual target is [approved-layout.png](reference/approved-layout.png). The Russian-named PNG under `source/sprites/` is byte-identical. Use the artwork as a composition reference. Keep live HTML text and buttons.
-- The section order is Hero, experience, Selected Work, Engineering Toolkit, My Approach and Contact. Hero is the only section with continuous motion.
+- The section order is Hero, experience, Selected Work, Engineering Toolkit, My Approach and Contact. Hero, Selected Work and Engineering Toolkit have continuous decorative motion, with a pause control in each section.
 
 ## Reusable motion
 
 - Animate the smallest necessary region. Keep facial features, anatomy, props and scenery fixed unless the intended effect explicitly moves them. Do not generate full-character or full-scene replacements to animate a local detail.
 - [LayeredMotionImage](common/portfolio/layered-motion-image.tsx) uses the same responsive WebP for the still layer and each masked moving layer. The feature supplies the clip, feathered overlap or still cutout, anchor and optional timing. Keep anchors in the illustration's coordinate system and overlap inside the moving material so the join stays attached. The common wind keyframes stretch and skew only the clipped pixels and return to the resting pose.
 - [MotionControl](common/portfolio/motion-control.tsx) and [scene-motion.ts](common/portfolio/scene-motion.ts) manage an ancestor marked `data-motion-scene`. CSS effects share `--scene-motion-play-state`. Playback pauses on demand, offscreen and in hidden tabs. Reduced-motion mode shows the resting pose. Images inside `data-motion-atlas` are decoded before playback. Mark effects ready only after successful decode and keep the original poster on failure.
+- [WindCloud](common/portfolio/view.tsx) shares the cloud animation across Hero, Selected Work and Engineering Toolkit. The [shared keyframes](common/portfolio/wind-cloud.module.css) stretch and compress each cloud cluster around its own center and allow an optional horizontal drift. Keep the masks, placement and timing with the feature.
 - [globals.css](app/globals.css) defines each scene's isolated layers. Distant mountains use `z-index: 1`, clouds `2`, scene artwork `3`, foreground mountains `5`, and semantic content `6`. Local masks and overlays sit in their object container. Decorative elements use `aria-hidden` and do not intercept clicks.
+
+## Worked examples for new effects
+
+### Simple animation — Hero cape
+
+Use this approach when a small stretch and skew of existing pixels can create the motion. The Hero cape reuses the portrait WebP on the same responsive canvas for both the still and moving layers.
+
+1. In [portrait.tsx](features/hero/portrait.tsx), clip the moving copy to the free edge of the cape and place its transform origin at the shoulder in portrait coordinates. Feather the still layer across a small overlap inside the cape to hide the join during the gust.
+2. Reuse [LayeredMotionImage](common/portfolio/layered-motion-image.tsx) and its [shared wind keyframes](common/portfolio/layered-motion-image.module.css). The cape stretches, recoils and returns to rest over 5.4 s. The tie and hair demonstrate gentler motion with their own anchors and durations.
+3. Check the resting pose, peak gust and return at each target width. Watch for a gap at the shoulder, exposed bitmap edges and movement outside the intended material.
+
+### Complex animation — Hero drill
+
+Use this approach when the visible texture changes from frame to frame. The complete frame-00 illustration supplies the drill silhouette, tip, reflected glow and rock junction throughout the loop.
+
+1. In [build-drill-atlas.cjs](source/sprites/build-drill-atlas.cjs), use the measured tip, base and radius of each prototype frame to align the rotating texture to the resting spindle. Feather the patch inside the silhouette and pack the patches into ten equal cells with a shared origin.
+2. Mount the atlas over the poster in [effects.tsx](features/hero/effects.tsx). Use the [CSS timing and masks](features/hero/effects.module.css) to step through the cells at 10 fps during the spin, fade the patch in and out, and shake the poster and overlay together by roughly 1–2 px. The shared scene control keeps the poster visible while the atlas decodes or if loading fails.
+3. Check the frame cadence and the return to rest. Inspect the spindle edge and rock junction during the entire spin and shake. The latest revision removed the upward lift after it exposed a gap at the base.
 
 ## Hero effects
 
 | Effect | Implementation and decisions |
 | --- | --- |
-| Cape, tie and hair | [portrait.tsx](features/hero/portrait.tsx) owns the cutouts and anchors on the existing `/assets/illustrations/hero-portrait.webp`. The cape follows the approved soft stretch-and-release effect inspired by animated Convene artwork. Its loop is 5.4 s. The tie uses 4.8 s, the hair 6.3 s, both with gentler motion. Keep the collar, knot, roots and face still. |
-| Mecha and eyes | [view.module.css](features/hero/view.module.css) fades the enlarged static mecha with an elliptical mask that hides the cut right shoulder and lower edge. Keep that mask. [effects.module.css](features/hero/effects.module.css) pulses only the two eye masks over a 5.4 s loop. |
-| Drill and mountain | [effects.tsx](features/hero/effects.tsx) always shows the complete frame-00 illustration. The rotating overlay fades into the interior of the spindle, and the intact assembly shudders by roughly 1–2 px during the spin. The drill stays attached to the mountain throughout. Preserve the edge, base and glow of the original illustration. Avoid reintroducing a lift or a polygon cut through the rock. |
-| Glasses | The light sweeps right to left within the two lens masks, gaining speed, followed by restrained sparks. The loop is 8.1 s. The underlying portrait stays fixed. See [effects.module.css](features/hero/effects.module.css). |
+| Cape, tie and hair | [portrait.tsx](features/hero/portrait.tsx) owns the cutouts and anchors on the existing `/assets/illustrations/hero-portrait.webp`. The cape follows the approved soft stretch-and-release effect inspired by animated Convene artwork. Its loop is 5.4 s. The tie uses 3.6 s, the hair 4.8 s, both with gentler motion. Keep the collar, knot, roots and face still. |
+| Mecha and eyes | [view.module.css](features/hero/view.module.css) fades the enlarged static mecha with an elliptical mask that hides the cut right shoulder and lower edge. Keep that mask. [effects.module.css](features/hero/effects.module.css) pulses only the two eye masks over a 4.1 s loop. |
+| Drill and mountain | [effects.tsx](features/hero/effects.tsx) always shows the complete frame-00 illustration. The rotating overlay fades into the interior of the spindle, and the intact assembly shudders by roughly 1–2 px during the spin. The drill repeats every 4 s with a 10 fps texture update during the spin. Preserve the edge, base and glow of the original illustration. Avoid reintroducing a lift or a polygon cut through the rock. |
+| Glasses | The light sweeps right to left within the two lens masks, gaining speed, followed by restrained sparks. The loop is 6 s. The underlying portrait stays fixed. See [effects.module.css](features/hero/effects.module.css). |
 
 ### Drill asset
 
 The original sequences are documented in [animation-manifest.json](animation-manifest.json). They are concept prototypes on fixed 396 × 396 canvases and include scenery that can drift. The drill overlay uses ten registered, equal-sized cells in `public/assets/animations/drill-spin.webp` (1440 × 142, about 33 KiB) and CSS steps at 10 fps during the spin. Regenerate it with `node source/sprites/build-drill-atlas.cjs`. Its frame guides are kept in [the generator](source/sprites/build-drill-atlas.cjs). Preserve the common registration across frames. The overlay fades out near the tip, around the spindle edges and before the rock junction.
 
+## Engineering Toolkit effects
+
+- [view.tsx](features/toolkit/view.tsx) uses a static radar poster and ten red lights placed on its rim in the original 396 × 396 coordinates. Their opacity pulses sequentially clockwise over 2.8 s. The two moving clouds sit behind the dish in a band that stays clear of the toolkit labels. Both effects use the shared pause and reduced-motion behavior.
+
 ## Remaining work when requested
 
 - **Selected Work:** animate the glow on separate project-emblem overlays. Keep the artwork fixed relative to each card and provide an equivalent keyboard-focus state where the card has a real action. STO currently has a verified repository link.
-- **Engineering Toolkit:** isolate or draw the red rim lights on a fixed radar. The current radar image is a static prototype frame.
 - **My Approach:** separate the cape from the current composite landscape and anchor it at the shoulder. Keep the figure, rocks and background stationary. The supplied full-scene cape frames are a motion reference.
 - **Contact:** animate the existing two-tile cloud track from `translateX(-50%)` to `translateX(0)` over 35–60 s. Inspect and fix the tile seam before enabling the loop. The foreground ridge belongs above the clouds.
 

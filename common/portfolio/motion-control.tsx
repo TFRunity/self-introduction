@@ -2,8 +2,9 @@
 
 import { useEffect, useRef } from "react";
 import { connectSceneMotion } from "./scene-motion";
+import styles from "./motion-control.module.css";
 
-export function MotionControl({ className }: { className: string }) {
+export function MotionControl() {
   const buttonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -13,7 +14,7 @@ export function MotionControl({ className }: { className: string }) {
   }, []);
 
   return (
-    <button className={className} type="button" ref={buttonRef} data-motion-toggle hidden>
+    <button className={styles.toggle} type="button" ref={buttonRef} data-motion-toggle hidden>
       Pause motion
     </button>
   );

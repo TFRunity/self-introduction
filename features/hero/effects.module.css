@@ -9,7 +9,7 @@
 
 .eyeGlow {
   filter: drop-shadow(0 0 7px #ffba62);
-  animation: eyePulse 5.4s ease-in-out infinite;
+  animation: eyePulse 4.1s ease-in-out infinite;
 }
 
 .eyeGlow span { background: #fff3d4; }
@@ -22,6 +22,8 @@
   48% { opacity: .94; }
   71% { opacity: .32; }
 }
+
+.drillAssembly { --drill-cycle: 4s; }
 
 /* The atlas replaces the spiral texture inside the original silhouette. */
 .drillSpin {
@@ -42,35 +44,38 @@
 }
 
 :global([data-motion-ready="true"]) .drillAssembly {
-  animation: drillShake 5.4s ease-in-out infinite;
+  animation: drillShake var(--drill-cycle) ease-in-out infinite;
   animation-play-state: var(--scene-motion-play-state, paused);
 }
 
 :global([data-motion-ready="true"]) .drillSpin {
-  animation: drillSpin 5.4s linear infinite;
+  animation: drillSpin var(--drill-cycle) linear infinite;
   animation-play-state: var(--scene-motion-play-state, paused);
 }
 
-.atlasFrames { animation: drillFrames 5.4s infinite; }
+.atlasFrames { animation: drillFrames var(--drill-cycle) infinite; }
 
 @keyframes drillShake {
-  0%, 29%, 57%, 100% { transform: translate(0, 0); }
-  33%, 42% { transform: translate(-1.4px, .7px); }
-  37%, 46% { transform: translate(1.4px, -.7px); }
-  50% { transform: translate(-.9px, .4px); }
-  54% { transform: translate(.45px, -.25px); }
+  0%, 19%, 57%, 100% { transform: translate(0, 0); }
+  24.5%, 36.5% { transform: translate(-1.4px, .7px); }
+  30%, 42% { transform: translate(1.4px, -.7px); }
+  47.5% { transform: translate(-.9px, .4px); }
+  53% { transform: translate(.45px, -.25px); }
 }
 
 @keyframes drillSpin {
-  0%, 28%, 55.56%, 100% { opacity: 0; }
-  33.333%, 50% { opacity: 1; }
+  0%, 17.5%, 55%, 100% { opacity: 0; }
+  25%, 47.5% { opacity: 1; }
 }
 
 @keyframes drillFrames {
-  0%, 33.333% { transform: translateX(0); animation-timing-function: steps(9, end); }
-  50%, 55.56% { transform: translateX(-90%); animation-timing-function: steps(1, end); }
-  56%, 100% { transform: translateX(0); }
+  /* Nine advances from 1.0 to 1.9 seconds give one new cell every 100 ms. */
+  0%, 25% { transform: translateX(0); animation-timing-function: steps(9, end); }
+  47.5%, 55% { transform: translateX(-90%); animation-timing-function: steps(1, end); }
+  55.25%, 100% { transform: translateX(0); }
 }
+
+.glasses { --glint-cycle: 6s; }
 
 .lensNear {
   clip-path: polygon(44% 15.8%, 48.5% 13.7%, 49.35% 14.5%, 48.95% 17.1%, 44.65% 19.04%, 44.2% 17.8%);
@@ -87,7 +92,7 @@
   width: 9%;
   height: 12%;
   background: linear-gradient(108deg, transparent 22%, #ffe1aa70 36%, #fffff2 51%, #fffbe6b0 60%, transparent 79%);
-  animation: lensSweep 8.1s infinite;
+  animation: lensSweep var(--glint-cycle) infinite;
 }
 
 .glintSpark {
@@ -98,7 +103,7 @@
   background: #fff7db;
   opacity: 0;
   clip-path: polygon(50% 0, 57% 43%, 100% 50%, 57% 57%, 50% 100%, 43% 57%, 0 50%, 43% 43%);
-  animation: lensSpark 8.1s ease-out infinite;
+  animation: lensSpark var(--glint-cycle) ease-out infinite;
 }
 
 .sparkNear { left: 48.6%; top: 14.4%; }

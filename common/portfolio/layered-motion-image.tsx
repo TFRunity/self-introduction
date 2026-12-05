@@ -4,6 +4,7 @@ import styles from "./layered-motion-image.module.css";
 
 type MovingLayer = {
   id: string;
+  className?: string;
   clip: CSSProperties["clipPath"];
   origin: CSSProperties["transformOrigin"];
   intensity?: "gentle";
@@ -20,10 +21,10 @@ type LayeredMotionImageProps = {
 export function LayeredMotionImage({ image, stillMask, stillClip, movingLayers }: LayeredMotionImageProps) {
   return (
     <>
-      {movingLayers.map(({ id, clip, origin, intensity, duration }) => (
+      {movingLayers.map(({ id, className, clip, origin, intensity, duration }) => (
         <div
           key={id}
-          className={styles.moving}
+          className={className ? `${styles.moving} ${className}` : styles.moving}
           data-intensity={intensity}
           style={{ clipPath: clip, transformOrigin: origin, animationDuration: duration }}
         >
