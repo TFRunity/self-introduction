@@ -5,7 +5,7 @@ Read [AGENTS.md](AGENTS.md) for the implementation contract. This file records t
 ## Current checkpoint
 
 - The static portfolio and Hero effects are implemented in Next.js, React and Tailwind CSS. The latest change removed the drill lift after the owner spotted a visible gap at its base. The updated browser preview is still awaiting the owner's visual review.
-- The visual target is [approved-layout.png](reference/approved-layout.png). The Russian-named PNG under `source/sprites/` is byte-identical. Use the artwork as a composition reference. Keep live HTML text and buttons.
+- Use the current portfolio as the composition reference. Keep live HTML text and buttons.
 - The section order is Hero, experience, Selected Work, Engineering Toolkit, My Approach and Contact. Hero, Selected Work, Engineering Toolkit, My Approach and Contact have continuous decorative motion, with a pause control in each section.
 
 ## Reusable motion
@@ -45,7 +45,7 @@ Use this approach when the visible texture changes from frame to frame. The comp
 
 ### Drill asset
 
-The original sequences are documented in [animation-manifest.json](animation-manifest.json). They are concept prototypes on fixed 396 × 396 canvases and include scenery that can drift. The drill overlay uses ten registered, equal-sized cells in `public/assets/animations/drill-spin.webp` (1440 × 142, about 33 KiB) and CSS steps at 10 fps during the spin. Regenerate it with `node source/sprites/build-drill-atlas.cjs`. Its frame guides are kept in [the generator](source/sprites/build-drill-atlas.cjs). Preserve the common registration across frames. The overlay fades out near the tip, around the spindle edges and before the rock junction.
+The [animation manifest](animation-manifest.json) lists the still posters. The drill generator uses all ten 396 × 396 WebP source frames from `public/assets/animations/drill/` to build the overlay. The overlay uses ten registered, equal-sized cells in `public/assets/animations/drill-spin.webp` (1440 × 142, about 33 KiB) and CSS steps at 10 fps during the spin. Regenerate it with `node source/sprites/build-drill-atlas.cjs`. Its frame guides are kept in [the generator](source/sprites/build-drill-atlas.cjs). Preserve the common registration across frames. The overlay fades out near the tip, around the spindle edges and before the rock junction.
 
 ## Engineering Toolkit effects
 

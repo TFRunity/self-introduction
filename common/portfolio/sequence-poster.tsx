@@ -3,21 +3,17 @@ import { SceneImage } from "./view";
 
 type SequencePosterProps = {
   sequence: keyof typeof manifest;
-  frame?: number;
-  preload?: boolean;
 };
 
-export function SequencePoster({ sequence, frame = 0, preload }: SequencePosterProps) {
-  const { path, width, height } = manifest[sequence];
-  const filename = `${String(frame).padStart(2, "0")}.webp`;
+export function SequencePoster({ sequence }: SequencePosterProps) {
+  const { poster, width, height } = manifest[sequence];
 
   return (
     <SceneImage
       className="scene-poster"
-      src={path + filename}
+      src={poster}
       width={width}
       height={height}
-      preload={preload}
       unoptimized
     />
   );
