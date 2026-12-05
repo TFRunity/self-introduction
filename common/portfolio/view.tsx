@@ -5,7 +5,21 @@ import styles from "./wind-cloud.module.css";
 export type SceneImageProps = Pick<ImageProps, "src" | "className" | "width" | "height" | "sizes" | "preload" | "loading" | "unoptimized">;
 
 export function SceneImage(props: SceneImageProps) {
-  return <Image {...props} className={`scene-image ${props.className ?? ""}`} alt="" aria-hidden="true" />;
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+  const src =
+    typeof props.src === "string" && props.src.startsWith("/assets/")
+      ? `${basePath}${props.src}`
+      : props.src;
+
+  return (
+    <Image
+      {...props}
+      src={src}
+      className={`scene-image ${props.className ?? ""}`}
+      alt=""
+      aria-hidden="true"
+    />
+  );
 }
 
 export function Clouds({ className, sizes = "100vw" }: { className: string; sizes?: string }) {
