@@ -1,5 +1,5 @@
 .windCloud {
-  width: clamp(360px, 46vw, 880px);
+  width: var(--cloud-width, clamp(360px, 46vw, 880px));
   max-width: none;
   filter: saturate(.72);
   animation: cloudWind var(--cloud-duration, 12.5s) ease-in-out var(--cloud-delay, 0s) infinite;

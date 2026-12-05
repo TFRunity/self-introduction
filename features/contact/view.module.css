@@ -1,24 +1,146 @@
-.contact { background: radial-gradient(ellipse at 68% 100%, #1a586b, #052632 62%, #041f28); }
-.contactClouds {
+.contact {
+  --section-bottom-space: 200px;
+  background: radial-gradient(ellipse at 63% 110%, #20596a 0%, #0c3948 35%, #052631 68%, #041f28);
+}
+
+.starField {
   position: absolute;
-  inset: auto 0 -120px;
+  inset: 0 0 var(--section-bottom-space);
+  z-index: var(--scene-distant-mountains);
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff8;
+  translate: -50% -50%;
+}
+
+.star:nth-child(3n) { width: 1px; background: #fff6; }
+
+.starGlow {
+  --star-color: #fff7e8;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 12px;
+  translate: -50% -50%;
+  opacity: 0;
+  background: radial-gradient(ellipse, #fff 10%, var(--star-color) 45%, transparent 76%);
+  clip-path: polygon(50% 0, 60% 41%, 100% 50%, 60% 59%, 50% 100%, 40% 59%, 0 50%, 40% 41%);
+}
+
+.starGlow[data-tone="gold"] { --star-color: #ffdd90; }
+.starGlow[data-tone="blue"] { --star-color: #a7d6ff; }
+
+@keyframes starTwinkle {
+  0%, 7%, 29%, 100% { opacity: 0; transform: scale(.2); }
+  15% { opacity: .76; transform: scale(1); }
+  20% { opacity: .35; transform: scale(.65); }
+}
+
+.lowerSky {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--section-bottom-space);
+  overflow: clip;
+  mask-image: linear-gradient(180deg, transparent, #000 20%);
+}
+
+.contactClouds {
+  --cloud-bottom: clamp(86px, 5.3vw, 102px);
+  --cloud-row-height: clamp(64px, 5vw, 96px);
+  position: absolute;
+  inset: auto 0 calc(var(--cloud-bottom) - var(--cloud-row-offset, 0px));
+  height: var(--cloud-row-height);
   overflow: hidden;
-  pointer-events: none;
+}
+
+.middleBank {
+  --cloud-row-offset: 40px;
+  --cloud-track-duration: 59s;
+  --cloud-track-delay: -17s;
+  --cloud-track-rest: -36%;
+}
+
+.lowestBank {
+  --cloud-row-offset: 80px;
+  --cloud-track-duration: 54s;
+  --cloud-track-delay: -35s;
+  --cloud-track-rest: -18%;
 }
 
 .cloudTrack {
   display: flex;
-  align-items: start;
   width: 200%;
+  height: 100%;
+  transform: translateX(var(--cloud-track-rest, -50%));
 }
 
 .cloudTrack > .cloudTile {
   position: static;
   flex: none;
   width: 50%;
+  max-width: none;
+  height: 100%;
 }
 
-.contactGrid { --section-bottom-space: 200px; align-items: center; }
+@keyframes contactDrift {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .starGlow {
+    animation: starTwinkle ease-in-out infinite;
+    animation-play-state: var(--scene-motion-play-state, paused);
+  }
+  .cloudTrack {
+    animation: contactDrift var(--cloud-track-duration, 48s) linear var(--cloud-track-delay, 0s) infinite;
+    animation-play-state: var(--scene-motion-play-state, paused);
+  }
+}
+
+.ridgeCloud {
+  --cloud-width: clamp(230px, 26vw, 450px);
+  --cloud-duration: 15s;
+  --cloud-delay: -4s;
+  --cloud-drift: 28px;
+  right: clamp(-16px, calc(8vw - 56px), 112px);
+  bottom: clamp(64px, 5.7vw, 110px);
+  opacity: .76;
+  mask-image: radial-gradient(ellipse 29% 26% at 82% 52%, #000 44%, transparent 100%);
+  transform-origin: 82% 52%;
+}
+
+.lowerCloud {
+  --cloud-width: clamp(260px, 29vw, 550px);
+  bottom: clamp(54px, 5vw, 96px);
+  opacity: .65;
+}
+
+.leftCloud {
+  --cloud-duration: 13s;
+  --cloud-delay: -2s;
+  --cloud-drift: 34px;
+  left: -6%;
+  mask-image: radial-gradient(ellipse 25% 28% at 23% 49%, #000 45%, transparent 100%);
+  transform-origin: 23% 49%;
+}
+
+.rightCloud {
+  --cloud-duration: 17s;
+  --cloud-delay: -9s;
+  --cloud-drift: 40px;
+  right: 3%;
+  mask-image: radial-gradient(ellipse 26% 23% at 56% 65%, #000 43%, transparent 100%);
+  transform-origin: 56% 65%;
+}
+
+.contactGrid { align-items: center; }
 .contactHeading { grid-column: span 4; position: relative; }
 .contactHeading::after {
   content: "";
@@ -33,6 +155,7 @@
 
 .contactCopy { grid-column: 5 / -1; padding-left: 16px; }
 .contactCopy p { margin-bottom: 24px; }
+.motionSlot { min-height: 32px; margin-top: 16px; }
 .contactLink {
   display: inline-flex;
   align-items: center;
@@ -58,11 +181,11 @@ a.contactLink:hover { background: #124454; color: #fff; }
 }
 
 @media (max-width: 899px) {
-  .contactGrid { --section-bottom-space: 152px; }
+  .contact { --section-bottom-space: 152px; }
 }
 
 @media (max-width: 639px) {
   .contactHeading, .contactCopy { grid-column: 1 / -1; }
   .contactCopy { padding-left: 0; }
-  .contactClouds { bottom: 8px; }
+  .contactClouds { --cloud-bottom: 94px; --cloud-row-height: clamp(34px, 8vw, 55px); }
 }

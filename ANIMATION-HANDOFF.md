@@ -6,7 +6,7 @@ Read [AGENTS.md](AGENTS.md) for the implementation contract. This file records t
 
 - The static portfolio and Hero effects are implemented in Next.js, React and Tailwind CSS. The latest change removed the drill lift after the owner spotted a visible gap at its base. The updated browser preview is still awaiting the owner's visual review.
 - The visual target is [approved-layout.png](reference/approved-layout.png). The Russian-named PNG under `source/sprites/` is byte-identical. Use the artwork as a composition reference. Keep live HTML text and buttons.
-- The section order is Hero, experience, Selected Work, Engineering Toolkit, My Approach and Contact. Hero, Selected Work and Engineering Toolkit have continuous decorative motion, with a pause control in each section.
+- The section order is Hero, experience, Selected Work, Engineering Toolkit, My Approach and Contact. Hero, Selected Work, Engineering Toolkit, My Approach and Contact have continuous decorative motion, with a pause control in each section.
 
 ## Reusable motion
 
@@ -51,11 +51,21 @@ The original sequences are documented in [animation-manifest.json](animation-man
 
 - [view.tsx](features/toolkit/view.tsx) uses a static radar poster and ten red lights placed on its rim in the original 396 × 396 coordinates. Their opacity pulses sequentially clockwise over 2.8 s. The two moving clouds sit behind the dish in a band that stays clear of the toolkit labels. Both effects use the shared pause and reduced-motion behavior.
 
+## My Approach effects
+
+- [approach.webp](public/assets/illustrations/approach.webp) supplies the original landscape and drill. [approach-character-clean.webp](public/assets/illustrations/approach-character-clean.webp) covers the original cape with the green-suited figure, visible white cuffs and clean sky.
+- [approach-cape-fabric.webp](public/assets/illustrations/approach-cape-fabric.webp) supplies the cape fabric on the same canvas. [view.tsx](features/approach/view.tsx) feathers the fixed overlap and anchors the shared wind effect at the shoulder. The wind and drill have independent loops and share the scene's pause control.
+- [build-approach-drill-atlas.cjs](source/sprites/build-approach-drill-atlas.cjs) packs ten feathered patches of the rotating spindle and shifting ridge. The ridge outline follows the rock and the mask feathers inward to keep the painted clouds fixed. [view.module.css](features/approach/view.module.css) plays the atlas in a continuous 1 s loop at 10 fps.
+- The large and small white rings have moving highlights masked where they pass behind the drill. Six separate `WindCloud` overlays deform gently, including the small one above the cape. All moving layers use the same scene controls.
+
+## Contact effects
+
+- [Contact](features/contact/view.tsx) keeps the text over dark sky. Three rows of [contact-cloud-bank.webp](public/assets/backgrounds/contact-cloud-bank.webp) sit 40 px apart and drift right in independent 48 s, 59 s and 54 s loops. The middle and lowest rows start at different points in their loops. The repeated tiles have transparent ends. Three additional clouds deform along the foreground ridge. All loops use the shared pause and reduced-motion behavior.
+- The Contact star field has more stars near the upper boundary, with longer intervals toward the clouds. Tiny white dots show a four-point glint in white, gold or blue, and remain static in reduced-motion mode.
+
 ## Remaining work when requested
 
 - **Selected Work:** animate the glow on separate project-emblem overlays. Keep the artwork fixed relative to each card and provide an equivalent keyboard-focus state where the card has a real action. STO currently has a verified repository link.
-- **My Approach:** separate the cape from the current composite landscape and anchor it at the shoulder. Keep the figure, rocks and background stationary. The supplied full-scene cape frames are a motion reference.
-- **Contact:** animate the existing two-tile cloud track from `translateX(-50%)` to `translateX(0)` over 35–60 s. Inspect and fix the tile seam before enabling the loop. The foreground ridge belongs above the clouds.
 
 ## Run and verify
 

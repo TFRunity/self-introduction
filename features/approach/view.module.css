@@ -12,20 +12,165 @@
 .approachArt {
   position: absolute;
   inset: 0 46% 0 calc(-1 * var(--scene-bleed));
+  container-type: size;
+  overflow: hidden;
   mask-image: linear-gradient(90deg, #000 76%, transparent 100%);
 }
-.approachArt > .approachLandscape {
+
+/* Preserve the original cover crop and align every layer to the same canvas. */
+.approachCanvas {
+  position: absolute;
+  top: 62%;
+  left: 50%;
+  width: max(100cqw, 150cqh);
+  aspect-ratio: 3 / 2;
+  translate: -50% -62%;
+}
+
+.approachLandscape {
+  inset: 0;
+  width: 100%;
+}
+
+.capeCloud {
+  --cloud-width: 17%;
+  --cloud-duration: 7.5s;
+  --cloud-delay: -1s;
+  top: 20.7%;
+  left: 21%;
+  opacity: .73;
+  mask-image: radial-gradient(ellipse 20% 27% at 24% 43%, #000 48%, transparent 100%);
+  transform-origin: 24% 43%;
+}
+
+.cloudCluster {
+  mask-image: radial-gradient(ellipse var(--cluster-mask) at var(--cluster-origin), #000 45%, transparent 100%);
+  transform-origin: var(--cluster-origin);
+}
+
+.upperLeftCloud {
+  --cloud-width: 31%;
+  --cloud-duration: 10s;
+  --cloud-delay: -2s;
+  --cloud-drift: 28px;
+  --cluster-origin: 24% 43%;
+  --cluster-mask: 24% 26%;
+  top: 18.5%;
+  left: 5.7%;
+  opacity: .63;
+}
+
+.highCloud {
+  --cloud-width: 18%;
+  --cloud-duration: 8.5s;
+  --cloud-delay: -1s;
+  --cloud-drift: 18px;
+  --cluster-origin: 83% 52%;
+  --cluster-mask: 20% 27%;
+  top: 15.1%;
+  left: 17.8%;
+  opacity: .72;
+}
+
+.lowerLeftCloud {
+  --cloud-width: 34%;
+  --cloud-duration: 12s;
+  --cloud-delay: -5s;
+  --cloud-drift: 32px;
+  --cluster-origin: 83% 54%;
+  --cluster-mask: 24% 27%;
+  top: 49.2%;
+  left: -14.65%;
+  opacity: .67;
+}
+
+.lowerRightCloud {
+  --cloud-width: 38%;
+  --cloud-duration: 13s;
+  --cloud-delay: -3s;
+  --cloud-drift: 30px;
+  --cluster-origin: 56% 67%;
+  --cluster-mask: 23% 24%;
+  top: 54.3%;
+  left: 51.9%;
+  opacity: .76;
+}
+
+.farRightCloud {
+  --cloud-width: 28%;
+  --cloud-duration: 11s;
+  --cloud-delay: -7s;
+  --cloud-drift: 25px;
+  --cluster-origin: 73% 40%;
+  --cluster-mask: 25% 27%;
+  top: 61.35%;
+  left: 69.6%;
+  opacity: .87;
+}
+
+.cape {
+  --wind-gust: scale(1.055, .96) skewY(4deg);
+  --wind-recoil: scale(.99, 1.016) skewY(-2.2deg);
+}
+
+.drillRings {
+  position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center 62%;
 }
+
+.ringWisp { visibility: hidden; }
+.outerRing { stroke-dasharray: 9 2 3 34 5 2 2 43; opacity: .9; }
+.innerRing { stroke-dasharray: 8 3 2 87; opacity: .78; }
+
+@keyframes ringOrbit {
+  to { stroke-dashoffset: -100; }
+}
+
+.drillCrop {
+  position: absolute;
+  left: calc(100% * 770 / 1440);
+  top: calc(100% * 154 / 960);
+  width: calc(100% * 400 / 1440);
+  height: calc(100% * 464 / 960);
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.drillCrop > .drillFrames {
+  inset: 0 auto 0 0;
+  width: 1000%;
+  max-width: none;
+  height: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ringWisp {
+    visibility: visible;
+    animation: ringOrbit 5.2s linear infinite;
+    animation-play-state: var(--scene-motion-play-state, paused);
+  }
+  .outerRing { animation-delay: -3s; }
+  .innerRing { animation-duration: 3.8s; animation-delay: -1s; }
+  :global([data-motion-ready="true"]) .drillCrop { visibility: visible; }
+  :global([data-motion-ready="true"]) .drillFrames {
+    animation: drillLoop 1s infinite;
+    animation-play-state: var(--scene-motion-play-state, paused);
+  }
+}
+
+@keyframes drillLoop {
+  0% { transform: translateX(0); animation-timing-function: steps(9, end); }
+  90%, 100% { transform: translateX(-90%); }
+}
+
 .approachCopy { grid-column: 7 / -1; }
 .approachCopy p:global(.body-copy) { margin-top: 16px; }
 .principleList { margin-top: 24px; }
 .principleList li { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 650; }
 .principleList svg { color: var(--color-energy); }
+.motionSlot { min-height: 32px; margin-top: 16px; }
 
 @media (max-width: 639px) {
   .approachGrid { --section-bottom-space: 0px; }
@@ -35,6 +180,7 @@
   .approachArt {
     position: relative;
     inset: auto;
+    width: calc(100% + 2 * var(--page-gutter));
     margin-inline: calc(-1 * var(--page-gutter));
     aspect-ratio: 3 / 2;
     mask-image: linear-gradient(180deg, transparent, #000 22%);

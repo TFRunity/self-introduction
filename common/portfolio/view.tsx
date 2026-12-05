@@ -20,6 +20,6 @@ export function Clouds({ className, sizes = "100vw" }: { className: string; size
   );
 }
 
-export function WindCloud({ className }: { className: string }) {
-  return <Clouds className={`${styles.windCloud} ${className}`} sizes="clamp(360px, 46vw, 880px)" />;
+export function WindCloud({ className, sizes = "clamp(360px, 46vw, 880px)" }: { className: string; sizes?: string }) {
+  return <Clouds className={`${styles.windCloud} ${className}`} sizes={sizes} />;
 }
