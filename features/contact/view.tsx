@@ -1,4 +1,4 @@
-import { ArrowUpRight, AtSign, BriefcaseBusiness, CodeXml, Mail, Send } from "lucide-react";
+import { ArrowUpRight, AtSign, CodeXml, Mail, Send } from "lucide-react";
 import { MotionControl } from "@/common/portfolio/motion-control";
 import { MountainLayer } from "@/common/portfolio/mountain-layer";
 import { SceneImage, WindCloud } from "@/common/portfolio/view";
@@ -7,10 +7,9 @@ import styles from "./view.module.css";
 
 const channels = [
   { name: "LinkedIn", icon: AtSign, href: "https://www.linkedin.com/in/alexey-dust-a082b8451/" },
-  { name: "GitHub", icon: CodeXml },
-  { name: "Telegram", icon: Send },
-  { name: "Email", icon: Mail },
-  { name: "Upwork", icon: BriefcaseBusiness },
+  { name: "GitHub", icon: CodeXml, href: "https://github.com/TFRunity/TFRunity" },
+  { name: "Telegram", icon: Send, href: "https://t.me/TFRunity" },
+  { name: "Email", icon: Mail, href: "mailto:alexeydustfg@gmail.com" },
 ];
 
 const cloudBank = { src: "/assets/backgrounds/contact-cloud-bank.webp", width: 2172, height: 170, sizes: "100vw" };
@@ -80,16 +79,9 @@ export function Contact() {
           <ul className="flex flex-wrap gap-3" aria-label="Contact channels">
             {channels.map(({ name, icon: Icon, href }) => (
               <li key={name}>
-                {href ? (
-                  <a className={styles.contactLink} href={href}>
-                    <Icon aria-hidden="true" size={18} /> {name} <ArrowUpRight aria-hidden="true" size={16} />
-                  </a>
-                ) : (
-                  <span className={`${styles.contactLink} ${styles.contactPending}`}>
-                    <Icon aria-hidden="true" size={18} /> {name}
-                    <span className="sr-only"> (link pending verification)</span>
-                  </span>
-                )}
+                <a className={styles.contactLink} href={href}>
+                  <Icon aria-hidden="true" size={18} /> {name} <ArrowUpRight aria-hidden="true" size={16} />
+                </a>
               </li>
             ))}
           </ul>

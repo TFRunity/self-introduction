@@ -94,6 +94,8 @@
   min-width: 0;
 }
 
+.projectAction { display: grid; }
+
 .projectSurface {
   display: grid;
   grid-template-rows: auto 1fr;
@@ -138,7 +140,7 @@
 .projectCopy p { margin-bottom: 4px; }
 .projectTags { margin-top: auto; }
 .projectLink { display: inline-flex; align-items: center; gap: 8px; color: #ffaaa1; font-size: 16px; font-weight: 650; }
-.projectLink:hover { color: var(--color-accent); }
+.projectAction:is(:hover, :focus-visible) .projectLink { color: var(--color-accent); }
 
 @media (prefers-reduced-motion: no-preference) {
   .projectSurface {

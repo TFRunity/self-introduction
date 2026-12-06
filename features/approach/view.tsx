@@ -4,6 +4,7 @@ import { MotionControl } from "@/common/portfolio/motion-control";
 import { MountainLayer } from "@/common/portfolio/mountain-layer";
 import { SceneImage, WindCloud } from "@/common/portfolio/view";
 import { SectionHeading } from "@/components/ui/section-heading";
+import ridgeOutline from "./ridge-outline.json";
 import styles from "./view.module.css";
 
 const principles = [
@@ -25,6 +26,13 @@ function DrillRings() {
   return (
     <svg className={styles.drillRings} viewBox="0 0 1440 960" fill="none" aria-hidden="true">
       <defs>
+        <clipPath id="approach-landscape-cutout" clipPathUnits="objectBoundingBox">
+          <path
+            clipRule="evenodd"
+            transform={`scale(${1 / landscapeSize.width} ${1 / landscapeSize.height})`}
+            d={`M 0 0 H ${landscapeSize.width} V ${landscapeSize.height} H 0 Z ${ridgeOutline.path}`}
+          />
+        </clipPath>
         <mask id="approach-ring-occlusion" maskUnits="userSpaceOnUse" x="640" y="60" width="640" height="320">
           <rect x="640" y="60" width="640" height="320" fill="white" />
           <path d="M963 165 L1005 380 H920 Z" fill="black" />
@@ -57,7 +65,7 @@ export function Approach() {
           <div className={styles.approachCanvas}>
             <SceneImage
               {...landscapeSize}
-              className={styles.approachLandscape}
+              className={`${styles.approachLandscape} ${styles.approachPoster}`}
               src="/assets/illustrations/approach.webp"
             />
             <DrillRings />

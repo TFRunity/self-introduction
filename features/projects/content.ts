@@ -12,6 +12,7 @@ export const projects: Project[] = [
     title: "Alkona Healthcare System",
     description: "A regional healthcare information system. I worked on business logic and integrations.",
     tags: ["Healthcare", "Business Logic", "Integrations"],
+    link: { href: "https://github.com/TFRunity/clojure-demo", label: "View Clojure demo repository" },
   },
   {
     id: "sto",
@@ -25,5 +26,6 @@ export const projects: Project[] = [
     title: "FAQ Knowledge Platform",
     description: "An employee onboarding and knowledge platform with search and structured content.",
     tags: ["React", "Next.js", "Elasticsearch"],
+    link: { href: "https://github.com/TFRunity/faq", label: "View FAQ repository" },
   },
 ];

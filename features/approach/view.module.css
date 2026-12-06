@@ -153,6 +153,7 @@
   }
   .outerRing { animation-delay: -3s; }
   .innerRing { animation-duration: 3.8s; animation-delay: -1s; }
+  :global([data-motion-ready="true"]) .approachPoster { clip-path: url(#approach-landscape-cutout); }
   :global([data-motion-ready="true"]) .drillCrop { visibility: visible; }
   :global([data-motion-ready="true"]) .drillFrames {
     animation: drillLoop 1s infinite;

@@ -169,8 +169,7 @@
   font-size: 15px;
 }
 
-a.contactLink:hover { background: #124454; color: #fff; }
-.contactPending { border-color: #527477; color: #b6cccb; }
+.contactLink:hover { background: #124454; color: #fff; }
 .contactMountains {
   inset: auto 0 0;
   height: clamp(110px, 13vw, 260px);
