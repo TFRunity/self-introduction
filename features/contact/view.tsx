@@ -3,13 +3,14 @@ import { MotionControl } from "@/common/portfolio/motion-control";
 import { MountainLayer } from "@/common/portfolio/mountain-layer";
 import { SceneImage, WindCloud } from "@/common/portfolio/view";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { copy } from "@/features/portfolio/copy";
+import type { Locale } from "@/features/portfolio/locale";
 import styles from "./view.module.css";
 
 const channels = [
   { name: "LinkedIn", icon: AtSign, href: "https://www.linkedin.com/in/alexey-dust-a082b8451/" },
   { name: "GitHub", icon: CodeXml, href: "https://github.com/TFRunity/TFRunity" },
   { name: "Telegram", icon: Send, href: "https://t.me/TFRunity" },
-  { name: "Email", icon: Mail, href: "mailto:alexeydustfg@gmail.com" },
 ];
 
 const cloudBank = { src: "/assets/backgrounds/contact-cloud-bank.webp", width: 2172, height: 170, sizes: "100vw" };
@@ -64,7 +65,9 @@ function ContactClouds() {
   );
 }
 
-export function Contact() {
+export function Contact({ locale }: { locale: Locale }) {
+  const text = copy[locale].contact;
+  const links = [...channels, { name: text.email, icon: Mail, href: "mailto:alexeydustfg@gmail.com" }];
   return (
     <footer className={`scene ${styles.contact}`} id="contact" aria-labelledby="contact-heading" data-motion-scene>
       <ContactStars />
@@ -72,12 +75,12 @@ export function Contact() {
       <MountainLayer className={styles.contactMountains} plane="foreground" sizes="100vw" />
       <div className={`site-container site-grid section-inner scene-content ${styles.contactGrid}`}>
         <div className={styles.contactHeading}>
-          <SectionHeading id="contact-heading" label="Contact">Let’s build something together</SectionHeading>
+          <SectionHeading id="contact-heading" label={text.label}>{text.heading}</SectionHeading>
         </div>
         <div className={styles.contactCopy}>
-          <p className="body-copy">I’m open to new projects, team opportunities, and collaborations.</p>
-          <ul className="flex flex-wrap gap-3" aria-label="Contact channels">
-            {channels.map(({ name, icon: Icon, href }) => (
+          <p className="body-copy">{text.description}</p>
+          <ul className="flex flex-wrap gap-3" aria-label={text.channels}>
+            {links.map(({ name, icon: Icon, href }) => (
               <li key={name}>
                 <a className={styles.contactLink} href={href}>
                   <Icon aria-hidden="true" size={18} /> {name} <ArrowUpRight aria-hidden="true" size={16} />
@@ -85,7 +88,7 @@ export function Contact() {
               </li>
             ))}
           </ul>
-          <div className={styles.motionSlot}><MotionControl /></div>
+          <div className={styles.motionSlot}><MotionControl labels={copy[locale].motion} /></div>
         </div>
       </div>
     </footer>

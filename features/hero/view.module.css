@@ -193,6 +193,10 @@
   .heroDrill { bottom: -25px; width: min(58vw, 500px); }
 }
 
+@media (640px <= width <= 1023px) {
+  :global(html[lang="ru"]) .heroTitle { font-size: clamp(40px, 6.35vw, 64px); }
+}
+
 @media (max-width: 639px) {
   .heroCopy { grid-column: 1 / -1; padding-block: 48px 0; }
   .heroTitle { font-size: clamp(42px, 11vw, 62px); }

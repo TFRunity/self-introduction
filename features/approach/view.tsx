@@ -5,13 +5,15 @@ import { MountainLayer } from "@/common/portfolio/mountain-layer";
 import { SceneImage, WindCloud } from "@/common/portfolio/view";
 import { SectionHeading } from "@/components/ui/section-heading";
 import ridgeOutline from "./ridge-outline.json";
+import { copy } from "@/features/portfolio/copy";
+import type { Locale } from "@/features/portfolio/locale";
 import styles from "./view.module.css";
 
 const principles = [
-  { label: "Simplicity", icon: Minus },
-  { label: "Composability", icon: Layers3 },
-  { label: "Maintainability", icon: Infinity },
-];
+  { id: "simplicity", icon: Minus },
+  { id: "composability", icon: Layers3 },
+  { id: "maintainability", icon: Infinity },
+] as const;
 
 const landscapeSize = { width: 1440, height: 960, sizes: "(max-width: 639px) 100vw, 57vw" };
 const cloudClusters = [
@@ -56,7 +58,8 @@ function DrillRings() {
   );
 }
 
-export function Approach() {
+export function Approach({ locale }: { locale: Locale }) {
+  const text = copy[locale].approach;
   return (
     <section className={`scene ${styles.approach}`} id="about" aria-labelledby="about-heading" data-motion-scene>
       <MountainLayer className={styles.approachMountains} plane="foreground" sizes="(max-width: 639px) 94vw, 46vw" />
@@ -101,19 +104,19 @@ export function Approach() {
           </div>
         </div>
         <div className={`scene-content ${styles.approachCopy}`}>
-          <SectionHeading id="about-heading" label="About">My approach</SectionHeading>
+          <SectionHeading id="about-heading" label={text.label}>{text.heading}</SectionHeading>
           <p className="body-copy">
-            I favor simple designs and small, composable parts. Clear boundaries make it easier to change one part of a system without touching the rest.
+            {text.description}
           </p>
           <p className="body-copy">
-            I use functional programming and system design to make behavior easier to understand, from core services to the interfaces people use.
+            {text.practices}
           </p>
           <ul className={`flex flex-wrap gap-x-6 gap-y-4 ${styles.principleList}`}>
-            {principles.map(({ label, icon: Icon }) => (
-              <li key={label}><Icon aria-hidden="true" size={26} />{label}</li>
+            {principles.map(({ id, icon: Icon }) => (
+              <li key={id}><Icon aria-hidden="true" size={26} />{text[id]}</li>
             ))}
           </ul>
-          <div className={styles.motionSlot}><MotionControl /></div>
+          <div className={styles.motionSlot}><MotionControl labels={copy[locale].motion} /></div>
         </div>
       </div>
     </section>

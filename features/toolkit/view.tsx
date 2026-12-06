@@ -5,6 +5,8 @@ import { SequencePoster } from "@/common/portfolio/sequence-poster";
 import { Clouds, WindCloud } from "@/common/portfolio/view";
 import { GopherIcon } from "@/components/ui/gopher-icon";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { copy } from "@/features/portfolio/copy";
+import type { Locale } from "@/features/portfolio/locale";
 import styles from "./view.module.css";
 
 const technologies = [
@@ -15,10 +17,13 @@ const technologies = [
   { name: "PostgreSQL", tone: "blue", icon: <Database /> },
   { name: "Elasticsearch", tone: "gold", icon: <SearchCode /> },
   { name: "C# / .NET", tone: "lilac", icon: <span className={styles.toolMonogram}>.NET</span> },
-  { name: "Microservices", tone: "practice", icon: <Blocks /> },
-  { name: "Functional Programming", tone: "practice", icon: <SquareFunction /> },
-  { name: "System Design", tone: "practice", icon: <Network /> },
 ];
+
+const practices = [
+  { id: "microservices", icon: <Blocks /> },
+  { id: "functional", icon: <SquareFunction /> },
+  { id: "design", icon: <Network /> },
+] as const;
 
 // Trace the dish rim clockwise in the poster's 396 × 396 coordinates.
 const rimLights = [
@@ -27,7 +32,12 @@ const rimLights = [
 ];
 const radarSweepDuration = 2800;
 
-export function Toolkit() {
+export function Toolkit({ locale }: { locale: Locale }) {
+  const text = copy[locale].toolkit;
+  const tools = [
+    ...technologies,
+    ...practices.map(({ id, icon }) => ({ name: text[id], icon, tone: "practice" })),
+  ];
   return (
     <section className={`scene ${styles.toolkit}`} id="stack" aria-labelledby="stack-heading" data-motion-scene>
       <Clouds className={styles.toolkitClouds} sizes="70vw" />
@@ -64,11 +74,11 @@ export function Toolkit() {
       </div>
       <div className={`site-container site-grid section-inner ${styles.toolkitGrid}`}>
         <div className={`scene-content ${styles.toolkitHeading}`}>
-          <SectionHeading id="stack-heading" label="Technology">Engineering toolkit</SectionHeading>
-          <MotionControl />
+          <SectionHeading id="stack-heading" label={text.label}>{text.heading}</SectionHeading>
+          <MotionControl labels={copy[locale].motion} />
         </div>
-        <ul className={`scene-content ${styles.toolList}`} aria-label="Technologies and practices">
-          {technologies.map(({ name, tone, icon }) => (
+        <ul className={`scene-content ${styles.toolList}`} aria-label={text.technologies}>
+          {tools.map(({ name, tone, icon }) => (
             <li key={name} data-tone={tone}>
               <span className={styles.toolIcon} aria-hidden="true">{icon}</span>
               <span>{name}</span>

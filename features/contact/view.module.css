@@ -153,6 +153,10 @@
   transform: skewX(-12deg);
 }
 
+@media (min-width: 1200px) {
+  :global(html[lang="ru"]) .contactHeading { padding-inline-end: 56px; }
+}
+
 .contactCopy { grid-column: 5 / -1; padding-left: 16px; }
 .contactCopy p { margin-bottom: 24px; }
 .motionSlot { min-height: 32px; margin-top: 16px; }

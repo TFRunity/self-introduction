@@ -6,6 +6,7 @@ The site presents selected work in healthcare systems, automotive service manage
 
 ## Features
 
+- The home route uses the browser language or the visitor’s saved choice. The header switcher links to the English and Russian pages at `/en` and `/ru`.
 - Project summaries cover the problem each project addresses and the engineering work behind it. The STO card links to the [Go and Next.js repository](https://github.com/TFRunity/sto).
 - Each animated section has a keyboard-accessible pause control. Playback also follows the system's reduced-motion preference.
 - The hero drill keeps its resting illustration visible while its animation atlas loads. The same illustration serves as the fallback if decoding fails.
@@ -21,7 +22,7 @@ The site presents selected work in healthcare systems, automotive service manage
 
 | Module | Responsibility |
 | --- | --- |
-| [App Router](app/page.tsx) | Serves the home route and delegates to the portfolio composition |
+| [App Router](app/) | Serves the home and localized routes and delegates to the portfolio composition |
 | [Features](features/) | Own section content, layout, and scene-specific CSS |
 | [Shared portfolio components](common/portfolio/) | Render illustration layers and manage motion playback |
 | [UI components](components/ui/) | Provide reusable links, headings, and icons |

@@ -58,6 +58,8 @@
   justify-items: start;
   gap: 16px;
 }
+.toolkitHeading,
+.toolList li { overflow-wrap: anywhere; }
 .toolList {
   grid-column: span 7;
   display: grid;

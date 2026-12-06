@@ -3,10 +3,21 @@ import { MotionControl } from "@/common/portfolio/motion-control";
 import { Clouds, SceneImage, WindCloud } from "@/common/portfolio/view";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { projects } from "./content";
+import { copy } from "@/features/portfolio/copy";
+import type { Locale } from "@/features/portfolio/locale";
 import styles from "./view.module.css";
 
-function ProjectCard({ project }: { project: (typeof projects)[number] }) {
-  const { link } = project;
+function ProjectCard({
+  project,
+  locale,
+  topics,
+}: {
+  project: (typeof projects)[number];
+  locale: Locale;
+  topics: string;
+}) {
+  const { title, description, tags, linkLabel } = project.copy[locale];
+  const { href } = project;
   const linkLabelId = `project-${project.id}-link-label`;
   const surface = (
     <div className={styles.projectSurface}>
@@ -20,14 +31,14 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
         />
       </div>
       <div className={styles.projectCopy}>
-        <h3>{project.title}</h3>
-        <p>{project.description}</p>
-        <ul className={`tag-list flex flex-wrap gap-2 ${styles.projectTags}`} aria-label="Project topics">
-          {project.tags.map((tag) => <li key={tag}>{tag}</li>)}
+        <h3>{title}</h3>
+        <p>{description}</p>
+        <ul className={`tag-list flex flex-wrap gap-2 ${styles.projectTags}`} aria-label={topics}>
+          {tags.map((tag) => <li key={tag}>{tag}</li>)}
         </ul>
-        {link && (
+        {href && (
           <span className={styles.projectLink} id={linkLabelId}>
-            {link.label} <ArrowUpRight aria-hidden="true" size={16} />
+            {linkLabel} <ArrowUpRight aria-hidden="true" size={16} />
           </span>
         )}
       </div>
@@ -36,8 +47,8 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
 
   return (
     <article className={styles.projectCard}>
-      {link ? (
-        <a className={styles.projectAction} href={link.href} aria-labelledby={linkLabelId}>
+      {href ? (
+        <a className={styles.projectAction} href={href} aria-labelledby={linkLabelId}>
           {surface}
         </a>
       ) : surface}
@@ -45,7 +56,8 @@ function ProjectCard({ project }: { project: (typeof projects)[number] }) {
   );
 }
 
-export function Projects() {
+export function Projects({ locale }: { locale: Locale }) {
+  const text = copy[locale].projects;
   return (
     <section className={`scene ${styles.projects}`} id="projects" aria-labelledby="projects-heading" data-motion-scene>
       <Clouds className={styles.projectsClouds} sizes="110vw" />
@@ -58,12 +70,12 @@ export function Projects() {
       <div className="site-container section-inner scene-content">
         <div className={styles.projectHeader}>
           <div className={styles.projectHeading}>
-            <SectionHeading id="projects-heading" label="Projects">Selected work</SectionHeading>
+            <SectionHeading id="projects-heading" label={text.label}>{text.heading}</SectionHeading>
           </div>
-          <MotionControl />
+          <MotionControl labels={copy[locale].motion} />
         </div>
         <div className={`site-grid ${styles.projectGrid}`}>
-          {projects.map((project) => <ProjectCard key={project.id} project={project} />)}
+          {projects.map((project) => <ProjectCard key={project.id} project={project} locale={locale} topics={text.topics} />)}
         </div>
       </div>
     </section>

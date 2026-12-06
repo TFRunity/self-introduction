@@ -1,4 +1,6 @@
-export function connectSceneMotion(scene: HTMLElement, button: HTMLButtonElement) {
+export type MotionLabels = { pause: string; resume: string };
+
+export function connectSceneMotion(scene: HTMLElement, button: HTMLButtonElement, labels: MotionLabels) {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const atlases = Array.from(scene.querySelectorAll<HTMLImageElement>("[data-motion-atlas] img"));
   let ready = atlases.length === 0;
@@ -10,7 +12,7 @@ export function connectSceneMotion(scene: HTMLElement, button: HTMLButtonElement
     const enabled = !reducedMotion.matches;
     scene.dataset.motion = enabled && ready && visible && !document.hidden && !paused ? "running" : "paused";
     button.hidden = !enabled;
-    button.textContent = paused ? "Resume motion" : "Pause motion";
+    button.textContent = paused ? labels.resume : labels.pause;
   }
 
   function togglePlayback() {
